@@ -59,10 +59,58 @@ layout: default
   <h2 class="maskh"><span>the guides.</span></h2>
   <p class="lede">Five pages covering the parts that are not obvious on a phone.</p>
   <div class="dlist rv"><details><summary>install on the phone</summary><p>Android 8 or newer, about 2 GB free. On the first start Starling downloads the game's files and prepares them on the phone, once.</p></details><details><summary>mods</summary><p>Content mods and compiled Rust mods from the upstream mod registry.</p></details><details><summary>the mod API</summary><p>Content mods, and native mods with a library built for your exact Starling.</p></details><details><summary>architectures</summary><p>arm64-v8a, armeabi-v7a, x86_64 and x86; 32-bit x86 imports prepared resources.</p></details><details><summary>diagnostics</summary><p>A stats overlay for FPS, memory and temperature.</p></details></div>
-  <div class="modline">
-    <span class="mono">mods</span>
-    <p>Starling runs content mods and compiled Rust mods from the upstream mod registry. The index lives at <a href="mods/">/mods</a>.</p>
+  <div class="modshead">
+    <h2 class="maskh"><span>mods.</span></h2>
+    <form class="modsform" action="mods/" method="get" role="search">
+      <input class="modsq" type="search" name="q" placeholder="search mods" autocomplete="off" aria-label="Search mods">
+    </form>
   </div>
+  <div class="modsgrid" data-mods></div>
+  <p class="modsall"><a href="mods/">see all mods</a></p>
+  <script>
+  (function () {
+    var grid = document.querySelector('[data-mods]');
+    var input = document.querySelector('.modsq');
+    var link = document.querySelector('.modsall a');
+    if (!grid || !input) return;
+    var tiles = [];
+
+    function esc(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+        return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
+      });
+    }
+
+    function apply() {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      tiles.forEach(function (tile) {
+        var hit = !q || tile.getAttribute('data-search').indexOf(q) !== -1;
+        tile.hidden = !hit;
+        if (hit) shown++;
+      });
+      if (link) link.setAttribute('href', 'mods/' + (q ? '?q=' + encodeURIComponent(q) : ''));
+      grid.hidden = tiles.length > 0 && shown === 0;
+    }
+
+    fetch('mods/assets/mods.json', {cache: 'no-store'})
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (mods) {
+        grid.innerHTML = mods.map(function (m) {
+          var search = [m.name, m.summary, m.author, 'v' + m.version].join(' ');
+          return '<a class="modtile" data-search="' + esc(search.toLowerCase()) + '" href="' + esc(m.url) + '">' +
+            '<img src="' + esc(m.icon) + '" alt="" width="44" height="44" loading="lazy">' +
+            '<span class="mt"><span class="mn">' + esc(m.name) + '</span>' +
+            '<span class="ma">by ' + esc(m.author) + '</span></span>' +
+            (m.version ? '<span class="mv">v' + esc(m.version) + '</span>' : '') + '</a>';
+        }).join('');
+        tiles = Array.prototype.slice.call(grid.querySelectorAll('.modtile'));
+        input.addEventListener('input', apply);
+        apply();
+      })
+      .catch(function () {});
+  })();
+  </script>
 </section>
 <section class="ch comm rv" id="discord">
   <div class="chnum">04</div>
