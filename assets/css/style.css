@@ -863,3 +863,29 @@ transition:clip-path .95s cubic-bezier(.2,.7,.25,1)}
   body:has(.doc) .ch h2{font-size:min(calc(92px + var(--wide) * 0.016), 122px)}
   body:has(.doc) .strip .v{font-size:min(calc(40px + var(--wide) * 0.008), 58px)}
 }
+
+/* the mods section on the home page */
+.modshead{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:nowrap;margin-top:56px}
+.modshead h2{margin:0}
+.ch .modshead h2.maskh{padding-bottom:0;margin-bottom:0}
+.modsform{margin:0;flex:0 0 auto}
+.modsq{width:190px;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:rgba(243,239,228,.04);color:var(--ink);font:14px Inter,sans-serif;outline:none;transition:border-color .2s,background .2s}
+.modsq::placeholder{color:var(--dim)}
+.modsq:focus{border-color:var(--vio);background:rgba(201,184,255,.06)}
+.modsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:28px}
+.modtile{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+.modtile:hover{background:rgba(243,239,228,.045);padding-left:10px}
+.modtile img{width:44px;height:44px;border-radius:12px;object-fit:cover;background:rgba(243,239,228,.06)}
+.modtile .mt{display:block;min-width:0}
+.modtile .mn{display:block;font-size:20px;font-weight:600;letter-spacing:-.035em}
+.modtile .ma{display:block;font:12.5px 'Martian Mono',monospace;color:var(--dim);margin-top:3px}
+.modtile .mv{margin-left:auto;font:12.5px 'Martian Mono',monospace;color:var(--dim);white-space:nowrap}
+.modtile[hidden]{display:none}
+.modsall{margin:20px 0 0;font:12.5px 'Martian Mono',monospace}
+.modsall a{color:var(--vio)}
+@media(max-width:900px){
+  .modshead{margin-top:34px;gap:14px}
+  .modsq{width:170px;min-height:40px;padding:0 14px}
+  .modsgrid{grid-template-columns:1fr;margin-top:18px}
+  .modtile .mn{font-size:18px}
+}
