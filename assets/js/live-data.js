@@ -47,7 +47,7 @@
   function setDownloads(releases) {
     var published = releases.filter(function (r) { return !r.draft; });
     if (!published.length) return;
-    var latest = published[0];
+    var latest = published.filter(function (r) { return !r.prerelease; })[0] || published[0];
     var version = latest.tag_name.replace(/^v/, '');
     var date = released(latest.published_at || latest.created_at);
     var files = {};
