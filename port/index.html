@@ -1,0 +1,123 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Port a mod | {{ site.title }}</title>
+<meta name="description" content="Bring a Java mod to Starling by chatting with an AI. No coding needed.">
+<meta name="theme-color" content="#07080A">
+<meta property="og:title" content="Port a mod to Starling">
+<meta property="og:description" content="Bring a Java mod to Starling by chatting with an AI. No coding needed.">
+<meta property="og:image" content="{{ site.url }}/assets/images/og.png">
+<link rel="stylesheet" href="../assets/css/port.css">
+</head>
+<body>
+{% assign url = site.data.porter.url %}
+<header>
+  <a class="home" href="../">starling</a>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="true">English</button><button type="button" data-set="pt" aria-pressed="false">Português</button></div>
+</header>
+
+<main data-lang="en">
+  <h1>Port a mod by chatting.</h1>
+  <p class="lede">You ask, Claude writes the port and compiles it on our server. It works on the free plan, on the phone or the computer, and you do not need to know how to code.</p>
+
+  <ol class="steps">
+    <li>
+      <h2>Add the connector</h2>
+      <p>Open <a href="https://claude.ai/customize/connectors">claude.ai</a> in the browser and sign in. Go to <b>Customize &gt; Connectors &gt; Add custom connector</b>. Name it <b>Starling</b> and paste this address:</p>
+      {% if url != "" %}<div class="copy"><code>{{ url }}</code><button type="button" data-done="Copied">Copy</button></div>{% else %}<p class="soon">The address will be here when the connector opens. Follow the news on <a href="https://discord.gg/7xcp8Y5nkv">Discord</a>.</p>{% endif %}
+      <p class="note">The free plan takes one custom connector at a time. After this the Claude app on your phone has it too.</p>
+    </li>
+    <li>
+      <h2>Connect</h2>
+      <p>Tap <b>Connect</b> and choose Google, Discord or no account. An account gives you one username for the credits. Without one, your ports are sent as Anonymous.</p>
+    </li>
+    <li>
+      <h2>Ask for the mod</h2>
+      <p>Start a new chat, check that Starling is on in the <b>+</b> menu, and send:</p>
+      <div class="copy"><code>I want to port the Better Climbing mod to Starling</code><button type="button" data-done="Copied">Copy</button></div>
+      <p>If Claude asks to use Starling, choose <b>Always allow</b>. Then wait: it writes, compiles and fixes by itself.</p>
+    </li>
+  </ol>
+
+  <section>
+    <h2>What happens to the port</h2>
+    <p>The finished port goes to the Starling library. The team reviews the code and tests it in the game before it can reach the mod store, so it does not show up right away. The original author keeps the credit, and yours goes next to it.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <details><summary>My free limit ran out</summary><p>Nothing is lost. Claude gives you a project code at the start. When the limit is back, open a new chat and send <q>continue</q> and the code.</p></details>
+    <details><summary>Can I port any mod?</summary><p>Only mods whose licence allows it, and not all of them work yet. Claude tells you if yours cannot be ported.</p></details>
+    <details><summary>How do I change my name?</summary><p>Ask in the chat, for example <q>change my username to Sky</q>. It changes in all the ports credited to your username.</p></details>
+    <details><summary>What do you keep about me?</summary><p>The code of your projects, your username and a code that recognises your account. We do not ask Google or Discord for your e-mail, and we cannot read your chat: only what Claude sends to the connector.</p></details>
+  </section>
+</main>
+
+<main data-lang="pt" lang="pt-BR" hidden>
+  <h1>Porte um mod conversando.</h1>
+  <p class="lede">Você pede, o Claude escreve o port e compila no nosso servidor. Funciona no plano grátis, no celular ou no computador, e não precisa saber programar.</p>
+
+  <ol class="steps">
+    <li>
+      <h2>Adicione o conector</h2>
+      <p>Abra o <a href="https://claude.ai/customize/connectors">claude.ai</a> no navegador e entre na sua conta. Vá em <b>Personalizar &gt; Conectores &gt; Adicionar conector personalizado</b>. Dê o nome <b>Starling</b> e cole este endereço:</p>
+      {% if url != "" %}<div class="copy"><code>{{ url }}</code><button type="button" data-done="Copiado">Copiar</button></div>{% else %}<p class="soon">O endereço vai aparecer aqui quando o conector abrir. Acompanhe no <a href="https://discord.gg/7xcp8Y5nkv">Discord</a>.</p>{% endif %}
+      <p class="note">O plano grátis aceita um conector próprio por vez. Depois disso, o app do Claude no celular também tem o Starling.</p>
+    </li>
+    <li>
+      <h2>Conecte</h2>
+      <p>Toque em <b>Conectar</b> e escolha Google, Discord ou sem conta. Com uma conta, você tem um username para os créditos. Sem conta, seus ports são enviados como Anônimo.</p>
+    </li>
+    <li>
+      <h2>Peça o mod</h2>
+      <p>Abra uma conversa nova, veja no menu <b>+</b> se o Starling está ligado e mande:</p>
+      <div class="copy"><code>Quero portar o mod Better Climbing para o Starling</code><button type="button" data-done="Copiado">Copiar</button></div>
+      <p>Se o Claude pedir para usar o Starling, escolha <b>Permitir sempre</b>. Depois é só esperar: ele escreve, compila e corrige sozinho.</p>
+    </li>
+  </ol>
+
+  <section>
+    <h2>Para onde vai o port</h2>
+    <p>O port pronto vai para a biblioteca do Starling. A equipe revisa o código e testa no jogo antes de ele poder ir para a loja de mods, então ele não aparece na hora. O autor original continua com o crédito, e o seu aparece ao lado.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Dúvidas</h2>
+    <details><summary>Meu limite grátis acabou</summary><p>Nada se perde. O Claude passa um código do projeto no começo. Quando o limite voltar, abra uma conversa nova e mande <q>continua</q> e o código.</p></details>
+    <details><summary>Dá para portar qualquer mod?</summary><p>Só mods cuja licença permite, e nem todos funcionam ainda. O Claude avisa se o seu não puder ser portado.</p></details>
+    <details><summary>Como troco meu nome?</summary><p>Peça na conversa, por exemplo <q>muda meu username para Sky</q>. Ele muda em todos os ports creditados ao seu username.</p></details>
+    <details><summary>O que vocês guardam sobre mim?</summary><p>O código dos seus projetos, o seu username e um código que reconhece a sua conta. Não pedimos seu e-mail ao Google nem ao Discord e não lemos a sua conversa: só o que o Claude manda para o conector.</p></details>
+  </section>
+</main>
+
+<footer><a href="https://discord.gg/7xcp8Y5nkv">Discord</a><span>Unofficial. Not affiliated with Mojang, Microsoft or Anthropic.</span></footer>
+<script>
+(function () {
+  var mains = document.querySelectorAll('main'), sets = document.querySelectorAll('[data-set]');
+  function show(l) {
+    mains.forEach(function (m) { m.hidden = m.dataset.lang !== l; });
+    sets.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l); });
+    document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+  }
+  if (/^pt/i.test(navigator.language || '')) show('pt');
+  sets.forEach(function (b) { b.onclick = function () { show(b.dataset.set); }; });
+  document.querySelectorAll('.copy button').forEach(function (b) {
+    var said = b.textContent;
+    b.onclick = function () {
+      var code = b.previousElementSibling;
+      var select = function () { getSelection().selectAllChildren(code); };
+      if (!navigator.clipboard) return select();
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        b.textContent = b.dataset.done; setTimeout(function () { b.textContent = said; }, 1600);
+      }, select);
+    };
+  });
+})();
+</script>
+</body>
+</html>
