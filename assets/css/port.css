@@ -35,3 +35,8 @@ summary { cursor: pointer; padding: 16px 0; font-weight: 500; }
 details p { padding-bottom: 18px; }
 footer { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 64px; padding-bottom: 40px; font-size: 14px; color: var(--mut); }
 @media (max-width: 480px) { .steps li { padding-left: 40px; } .copy { flex-direction: column; align-items: stretch; padding: 14px; } }
+.cta { margin-top: 28px; }
+.cta + .note { margin-top: 10px; }
+.big { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--vio); color: var(--bg); font-weight: 600; text-decoration: none; }
+section p + p { margin-top: 12px; }
+.src { margin-top: 44px; }

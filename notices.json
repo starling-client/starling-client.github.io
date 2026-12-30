@@ -1,0 +1,29 @@
+{
+  "notices": [
+    {
+      "id": "2027-android-registration",
+      "from": "2026-12-31",
+      "until": "2027-06-30",
+      "title": {
+        "en": "Google wants to block apps like Starling",
+        "pt": "O Google quer bloquear apps como o Starling"
+      },
+      "text": {
+        "en": "In 2027, Android will start blocking apps whose developer has not registered with Google. Starling is not registered, so installing and updating it will take extra steps.\n\nDo not uninstall Starling. The full message stays in News, on the Play screen.\n\nHappy new year from the Starling team!",
+        "pt": "Em 2027, o Android vai começar a bloquear apps cujo desenvolvedor não se registrou no Google. O Starling não está registrado, então instalar e atualizar vai exigir passos a mais.\n\nNão desinstale o Starling. A mensagem completa fica guardada em News, na tela Play.\n\nFeliz ano novo da equipe do Starling!"
+      },
+      "more": {
+        "en": "In 2027, Android will start blocking apps whose developer has not registered with Google and shown an ID. Starling is not registered, so installing and updating it will take extra steps.\n\nWHAT CHANGES, AND WHEN\nToday nothing changes for APKs from our site and GitHub. Google says the block reaches all apps during 2027, but has not given an exact day.\n\nDo not uninstall Starling to try again: installing it back is what gets blocked.\n\nHOW TO KEEP UPDATING\n1. Android's own setting. In Developer options, allow apps from unverified developers. You do it once and it takes 24 hours, so do it before you need it. Choose to allow it indefinitely, or it turns off after 7 days. If the setting is not there yet, look again later.\n2. With a computer. Google says apps installed with ADB are not checked, and there is no wait.\n3. Without a computer. Shizuku with Install with Options should work like ADB. We have not tested it on a phone with the block yet.\n\nThe button below opens the full steps, and we keep that page up to date.\n\nCAN YOU HELP US REGISTER?\nWe are looking for an adult who wants to be part of the project and register Starling with Google in their own name. The 25 dollar fee would come from donations. Your documents go only to Google: nobody from Starling will ever ask you for them. Read Google's terms first, then talk to Juan on Discord.\n\nHappy new year from the Starling team!",
+        "pt": "Em 2027, o Android vai começar a bloquear apps cujo desenvolvedor não se registrou no Google e não mostrou documento. O Starling não está registrado, então instalar e atualizar vai exigir passos a mais.\n\nO QUE MUDA, E QUANDO\nHoje nada muda para os APKs do nosso site e do GitHub. O Google diz que o bloqueio chega a todos os apps durante 2027, mas não deu um dia exato.\n\nNão desinstale o Starling para tentar de novo: instalar outra vez é justamente o que fica bloqueado.\n\nCOMO CONTINUAR ATUALIZANDO\n1. Pela opção do próprio Android. Nas Opções do desenvolvedor, permita apps de desenvolvedores não verificados. Você faz uma vez só e leva 24 horas, então faça antes de precisar. Escolha permitir indefinidamente, senão ela desliga depois de 7 dias. Se a opção ainda não aparecer, olhe de novo depois.\n2. Com um computador. O Google diz que apps instalados por ADB não são verificados, e não tem espera.\n3. Sem computador. O Shizuku com o Install with Options deve funcionar como o ADB. Ainda não testamos em um celular com o bloqueio.\n\nO botão abaixo abre o passo a passo completo, e nós mantemos aquela página atualizada.\n\nVOCÊ PODE NOS AJUDAR COM O REGISTRO?\nProcuramos uma pessoa maior de idade que queira fazer parte do projeto e registrar o Starling no Google em nome próprio. A taxa de 25 dólares viria de doações. Seus documentos vão só para o Google: ninguém do Starling vai pedir eles para você. Leia antes os termos do Google e depois fale com o Juan no Discord.\n\nFeliz ano novo da equipe do Starling!"
+      },
+      "button": {
+        "en": "How to prepare",
+        "pt": "Como me preparar"
+      },
+      "url": {
+        "en": "https://starling.vasys.ru/android/",
+        "pt": "https://starling.vasys.ru/android/"
+      }
+    }
+  ]
+}
