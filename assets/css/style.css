@@ -33,6 +33,10 @@ body {
   font-kerning: normal;
   overflow-x: hidden;
 }
+.kao-banner-host {
+  position: relative;
+  z-index: 201;
+}
 a {
   text-decoration: none;
   color: inherit;

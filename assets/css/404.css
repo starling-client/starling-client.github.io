@@ -9,6 +9,10 @@ html,body {
   font-family: Inter,sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+.kao-banner-host {
+  position: relative;
+  z-index: 201;
+}
 .wrap {
   max-width: 1440px;
   margin: 0 auto;
