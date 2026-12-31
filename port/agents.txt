@@ -21,8 +21,11 @@ Java Minecraft mods to Starling. It is a remote MCP server; nothing has to be do
                 {"mcpServers": {"starling": {"type": "http", "url": "https://porter.vasys.ru/mcp"}}}
   Another app   use its own way to add a remote MCP server, with the address above.
 
-  If the file already exists, add only the "starling" entry and keep everything else in it. If starling is already
-  there with this address, there is nothing to install.
+  If the file already exists, add only the "starling" entry and keep everything else in it. If you already have
+  Starling tools (open_project, submit_port), or starling is there with this address, there is nothing to install. If it
+  is there with another address, ask the person before you change it.
+
+  Until the person signs in, the app shows that starling needs authentication. That is normal, not a failed install.
 
 2. Signing in is for the person, never for you. Tell them how to open it in their app:
 
