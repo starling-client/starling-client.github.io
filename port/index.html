@@ -31,6 +31,7 @@ layout: null
       <p>Open <a href="https://claude.ai/customize/connectors">claude.ai</a> in the browser and sign in. Go to <b>Customize &gt; Connectors &gt; Add custom connector</b>. Name it <b>Starling</b> and paste this address:</p>
       {% if url != "" %}<div class="copy"><code>{{ url }}</code><button type="button" data-done="Copied">Copy</button></div>{% else %}<p class="soon">The address will be here when the connector opens. Follow the news on <a href="https://discord.gg/7xcp8Y5nkv">Discord</a>.</p>{% endif %}
       <p class="note">The free plan takes one custom connector at a time. After this the Claude app on your phone has it too.</p>
+      <p class="note after">Not using Claude? <a href="#apps">See the other apps</a>.</p>
     </li>
     <li>
       <h2>Connect</h2>
@@ -43,6 +44,22 @@ layout: null
       <p>If Claude asks to use Starling, choose <b>Always allow</b>. Then wait: it writes, compiles and fixes by itself.</p>
     </li>
   </ol>
+
+  <section class="faq" id="apps">
+    <h2>Using another AI?</h2>
+    <p>If it is an agent on your computer, such as Claude Code, Codex, Cursor or Antigravity, paste this and it installs Starling by itself. You only sign in at the end.</p>
+    <div class="copy"><code>Install this for me: https://starling.vasys.ru/port/agents.txt</code><button type="button" data-done="Copied">Copy</button></div>
+    <p class="note after">You can try it in a chat on a website or on the phone too, but most of them cannot install anything, above all on a free plan. Then follow the steps of your app, with this address:</p>
+    <div class="copy"><code>{{ url }}</code><button type="button" data-done="Copied">Copy</button></div>
+    <div class="apps">
+    <details><summary>ChatGPT</summary><p>On the computer, open <a href="https://chatgpt.com/plugins">chatgpt.com/plugins</a>, press <b>+</b> and choose <b>Add custom MCP server</b>. Name it Starling, paste the address and create it. In a new chat, type <b>@</b> and pick Starling.</p><p>If the option is not there, your plan does not have it yet.</p></details>
+    <details><summary>Gemini</summary><p>On the computer, open <a href="https://gemini.google.com">gemini.google.com</a>, then <b>Settings &gt; Connected Apps &gt; Add a custom app</b>, and paste the address. In a chat, type <b>@</b> and pick Starling. After that it works on the phone too.</p><p>For now Google only offers this in the United States, in English, to people over 18 with a personal account.</p></details>
+    <details><summary>Muse</summary><p>There is no button for it. Ask in the chat: <q>Create a custom connector called Starling. It is a hosted MCP server over streamable HTTP with OAuth</q>, with the address after it.</p></details>
+    <details><summary>Antigravity</summary><p>Open <b>Plugins &gt; Installed &gt; MCP Servers</b>, press <b>+</b>, then <b>Custom</b>, and paste the address. Press <b>Add</b> and then <b>Authenticate</b>.</p></details>
+    <details><summary>Cursor</summary><p>Open <b>Cursor Settings &gt; Tools &amp; MCP &gt; New MCP Server</b>. A file opens: add this inside <b>mcpServers</b>, save it, go back and connect.</p><p><code>"starling": {"url": "{{ url }}"}</code></p></details>
+    <details><summary>VS Code</summary><p>Press <b>Ctrl+Shift+P</b>, run <b>MCP: Add Server</b>, choose <b>HTTP</b> and paste the address. Name it Starling and sign in when it asks.</p></details>
+    </div>
+  </section>
 
   <section>
     <h2>What happens to the port</h2>
@@ -69,6 +86,7 @@ layout: null
       <p>Abra o <a href="https://claude.ai/customize/connectors">claude.ai</a> no navegador e entre na sua conta. Vá em <b>Personalizar &gt; Conectores &gt; Adicionar conector personalizado</b>. Dê o nome <b>Starling</b> e cole este endereço:</p>
       {% if url != "" %}<div class="copy"><code>{{ url }}</code><button type="button" data-done="Copiado">Copiar</button></div>{% else %}<p class="soon">O endereço vai aparecer aqui quando o conector abrir. Acompanhe no <a href="https://discord.gg/7xcp8Y5nkv">Discord</a>.</p>{% endif %}
       <p class="note">O plano grátis aceita um conector próprio por vez. Depois disso, o app do Claude no celular também tem o Starling.</p>
+      <p class="note after">Não usa o Claude? <a href="#apps-pt">Veja os outros apps</a>.</p>
     </li>
     <li>
       <h2>Conecte</h2>
@@ -81,6 +99,22 @@ layout: null
       <p>Se o Claude pedir para usar o Starling, escolha <b>Permitir sempre</b>. Depois é só esperar: ele escreve, compila e corrige sozinho.</p>
     </li>
   </ol>
+
+  <section class="faq" id="apps-pt">
+    <h2>Usa outra IA?</h2>
+    <p>Se for um agente no computador, como Claude Code, Codex, Cursor ou Antigravity, cole isto e ele instala o Starling sozinho. Você só entra na conta no final.</p>
+    <div class="copy"><code>Instale isto para mim: https://starling.vasys.ru/port/agents.txt</code><button type="button" data-done="Copiado">Copiar</button></div>
+    <p class="note after">Dá para tentar também em um chat no site ou no celular, mas a maioria não consegue instalar nada, ainda mais no plano grátis. Nesse caso, siga os passos do seu app, com este endereço:</p>
+    <div class="copy"><code>{{ url }}</code><button type="button" data-done="Copiado">Copiar</button></div>
+    <div class="apps">
+    <details><summary>ChatGPT</summary><p>No computador, abra <a href="https://chatgpt.com/plugins">chatgpt.com/plugins</a>, aperte <b>+</b> e escolha <b>Add custom MCP server</b>. Dê o nome Starling, cole o endereço e crie. Em uma conversa nova, digite <b>@</b> e escolha o Starling.</p><p>Se a opção não aparecer, o seu plano ainda não tem.</p></details>
+    <details><summary>Gemini</summary><p>No computador, abra o <a href="https://gemini.google.com">gemini.google.com</a>, depois <b>Settings &gt; Connected Apps &gt; Add a custom app</b>, e cole o endereço. Na conversa, digite <b>@</b> e escolha o Starling. Depois disso funciona no celular também.</p><p>Por enquanto o Google só oferece isso nos Estados Unidos, em inglês, para maiores de 18 anos com conta pessoal.</p></details>
+    <details><summary>Muse</summary><p>Não há um botão para isso. Peça na conversa: <q>Create a custom connector called Starling. It is a hosted MCP server over streamable HTTP with OAuth</q>, com o endereço no final.</p></details>
+    <details><summary>Antigravity</summary><p>Abra <b>Plugins &gt; Installed &gt; MCP Servers</b>, aperte <b>+</b>, depois <b>Custom</b>, e cole o endereço. Aperte <b>Add</b> e depois <b>Authenticate</b>.</p></details>
+    <details><summary>Cursor</summary><p>Abra <b>Cursor Settings &gt; Tools &amp; MCP &gt; New MCP Server</b>. Um arquivo abre: coloque isto dentro de <b>mcpServers</b>, salve, volte e conecte.</p><p><code>"starling": {"url": "{{ url }}"}</code></p></details>
+    <details><summary>VS Code</summary><p>Aperte <b>Ctrl+Shift+P</b>, rode <b>MCP: Add Server</b>, escolha <b>HTTP</b> e cole o endereço. Dê o nome Starling e entre na conta quando ele pedir.</p></details>
+    </div>
+  </section>
 
   <section>
     <h2>Para onde vai o port</h2>

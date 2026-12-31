@@ -27,6 +27,8 @@ p b, q { color: var(--ink); font-weight: 600; }
 .copy { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 8px 8px 8px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(243,239,228,.05); }
 code { flex: 1; min-width: 0; font: 400 14px/1.5 'Martian Mono', monospace; overflow-wrap: anywhere; user-select: all; }
 .note { font-size: 15px; }
+.after, .apps { margin-top: 14px; }
+details p + p { margin-top: -6px; }
 .soon { margin-top: 14px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 14px; }
 section { margin-top: 44px; }
 details { border-top: 1px solid var(--line); }

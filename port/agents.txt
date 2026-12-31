@@ -1,0 +1,39 @@
+Starling porter: how to install it in an AI agent
+
+The person who gave you this link wants the Starling connector in the app you are running in. It lets you port
+Java Minecraft mods to Starling. It is a remote MCP server; nothing has to be downloaded.
+
+  Name:       starling
+  Address:    https://porter.vasys.ru/mcp
+  Transport:  Streamable HTTP
+  Sign-in:    OAuth in the browser, with dynamic client registration. No API key, no client ID.
+
+1. Find out which app you are, and add the server for the user, not only for this project:
+
+  Claude Code   claude mcp add --transport http --scope user starling https://porter.vasys.ru/mcp
+  Codex         codex mcp add starling --url https://porter.vasys.ru/mcp
+  Antigravity   agy mcp add --type http starling https://porter.vasys.ru/mcp
+                or in ~/.gemini/config/mcp_config.json:
+                {"mcpServers": {"starling": {"serverUrl": "https://porter.vasys.ru/mcp"}}}
+  Cursor        in ~/.cursor/mcp.json:
+                {"mcpServers": {"starling": {"url": "https://porter.vasys.ru/mcp"}}}
+  VS Code       in ~/.copilot/mcp-config.json:
+                {"mcpServers": {"starling": {"type": "http", "url": "https://porter.vasys.ru/mcp"}}}
+  Another app   use its own way to add a remote MCP server, with the address above.
+
+  If the file already exists, add only the "starling" entry and keep everything else in it. If starling is already
+  there with this address, there is nothing to install.
+
+2. Signing in is for the person, never for you. Tell them how to open it in their app:
+
+  Claude Code   type /mcp, choose starling, then Authenticate (or run: claude mcp login starling)
+  Codex         the add command opens the sign-in by itself; to open it again: codex mcp login starling
+  Others        the app's MCP list, then starling, then Authenticate or Connect
+
+  In the browser they choose Discord or no account. Some apps need a restart or a new chat to see the server.
+
+3. Say in one or two sentences what you did and what is left for them. Then they can ask, with a link from Modrinth:
+  I want to port this mod to Starling: <link>
+
+If you cannot run commands or edit files where you are (a chat on a website or a phone), say so and don't pretend it
+is installed. Send them to the steps for their app: https://starling.vasys.ru/port/#apps
