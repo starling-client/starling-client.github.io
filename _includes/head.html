@@ -2,18 +2,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.add("js")</script>
 
-<title>{{ site.title }}</title>
-<meta name="description" content="{{ site.description }}">
-<meta name="theme-color" content="#07080A">
+<title>{{ page.title | default: site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<meta name="theme-color" content="{{ page.theme_color | default: '#07080A' }}">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:title" content="{{ site.title }}">
-<meta property="og:description" content="{{ site.description }}">
-<meta property="og:image" content="https://starling.vasys.ru/assets/images/og.png">
+<meta property="og:title" content="{{ page.og_title | default: page.title | default: site.title }}">
+<meta property="og:description" content="{{ page.og_description | default: page.description | default: site.description }}">
+<meta property="og:image" content="{{ page.og_image | default: 'https://starling.vasys.ru/assets/images/og.png' | absolute_url }}">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ site.title }}">
-<meta name="twitter:description" content="{{ site.summary }}">
+<meta name="twitter:title" content="{{ page.og_title | default: page.title | default: site.title }}">
+<meta name="twitter:description" content="{{ page.og_description | default: page.description | default: site.summary }}">
 
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+{% if page.stylesheet %}<link rel="stylesheet" href="{{ page.stylesheet }}">{% endif %}
