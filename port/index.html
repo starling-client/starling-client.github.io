@@ -1,20 +1,14 @@
 ---
-layout: null
+layout: default
+title: Port a mod | {{ site.title }}
+description: Bring a Java mod to Starling by chatting with an AI. No coding needed.
+theme_color: '#07080A'
+og_title: Port a mod to Starling
+og_description: Bring a Java mod to Starling by chatting with an AI. No coding needed.
+og_image: /assets/images/og.png
+stylesheet: /assets/css/port.css
 ---
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Port a mod | {{ site.title }}</title>
-<meta name="description" content="Bring a Java mod to Starling by chatting with an AI. No coding needed.">
-<meta name="theme-color" content="#07080A">
-<meta property="og:title" content="Port a mod to Starling">
-<meta property="og:description" content="Bring a Java mod to Starling by chatting with an AI. No coding needed.">
-<meta property="og:image" content="{{ site.url }}/assets/images/og.png">
-<link rel="stylesheet" href="../assets/css/port.css">
-</head>
-<body>
+
 {% assign url = site.data.porter.url %}
 <header>
   <a class="home" href="../">starling</a>
@@ -155,5 +149,3 @@ layout: null
   });
 })();
 </script>
-</body>
-</html>
