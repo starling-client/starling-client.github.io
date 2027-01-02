@@ -1,28 +1,26 @@
 # Starling site
 
-The Starling site: one page, plain HTML and CSS and one script. No build step, no
-dependencies, no framework.
+The website for Starling, a Rust implementation of Minecraft: Java Edition for Android
 
-## files
+## Local development
 
-- `index.html`: the page
-- `assets/css/style.css`: every rule, including the two font faces
-- `assets/js/main.js`: the sky, the bird, the scroll motion, the reveals, the counters
-- `assets/fonts/`: Inter Variable and Martian Mono, latin subsets, SIL OFL, with their
-  licences beside them
-- `assets/images/og.png`: the 1200x630 social card, drawn by `og.html`
-- `404.html`: not found; self-contained, it carries its own styles
+You need **Ruby** and **Bundler** in order to work with this site
 
-## notes
+Once you got them both, simply run:
 
-Every path is relative, so the folder works at a domain root, in a subfolder, or
-opened straight from disk. Nothing outside this folder is referenced.
+```sh
+bundle install
+bundle exec jekyll serve
+```
 
-The mods link points at `mods/` beside the page, so it expects the mods site at
-`/mods`.
+This will also install **Jekyll**, a static site generator used to generate this site
 
-The meta tags carry no `og:image` or `og:url`: a scraper only accepts an absolute
-URL, and that URL belongs to whichever host serves the site.
+## Update site data
 
-Minecraft is a trademark of Mojang Synergies AB. Minecraft code and assets belong
-to Mojang and Microsoft. This is an unofficial build.
+```sh
+python3 scripts/update_data.py
+```
+
+## License
+
+The website source is MIT licensed; see [LICENSE](LICENSE)

@@ -1,0 +1,159 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Port a mod | {{ site.title }}</title>
+<meta name="description" content="Bring a Java mod to Starling by chatting with an AI. No coding needed.">
+<meta name="theme-color" content="#07080A">
+<meta property="og:title" content="Port a mod to Starling">
+<meta property="og:description" content="Bring a Java mod to Starling by chatting with an AI. No coding needed.">
+<meta property="og:image" content="{{ site.url }}/assets/images/og.png">
+<link rel="stylesheet" href="../assets/css/port.css">
+</head>
+<body>
+{% assign url = site.data.porter.url %}
+<header>
+  <a class="home" href="../">starling</a>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="true">English</button><button type="button" data-set="pt" aria-pressed="false">Português</button></div>
+</header>
+
+<main data-lang="en">
+  <h1>Port a mod by chatting.</h1>
+  <p class="lede">You ask, Claude writes the port and compiles it on our server. It works on the free plan, on the phone or the computer, and you do not need to know how to code.</p>
+
+  <ol class="steps">
+    <li>
+      <h2>Add the connector</h2>
+      <p>Open <a href="https://claude.ai/customize/connectors">claude.ai</a> in the browser and sign in. Go to <b>Customize &gt; Connectors &gt; Add custom connector</b>. Name it <b>Starling</b> and paste this address:</p>
+      {% if url != "" %}<div class="copy"><code>{{ url }}</code><button type="button" data-done="Copied">Copy</button></div>{% else %}<p class="soon">The address will be here when the connector opens. Follow the news on <a href="https://discord.gg/7xcp8Y5nkv">Discord</a>.</p>{% endif %}
+      <p class="note">The free plan takes one custom connector at a time. After this the Claude app on your phone has it too.</p>
+      <p class="note after">Not using Claude? <a href="#apps">See the other apps</a>.</p>
+    </li>
+    <li>
+      <h2>Connect</h2>
+      <p>Tap <b>Connect</b> and choose Discord or no account. An account gives you one username for the credits. Without one, your ports are sent as Anonymous.</p>
+    </li>
+    <li>
+      <h2>Ask for the mod</h2>
+      <p>Start a new chat, check that Starling is on in the <b>+</b> menu, and paste this with the link of the mod after it. Find the mod on <a href="https://modrinth.com/mods">Modrinth</a> and copy its link.</p>
+      <div class="copy"><code>I want to port this mod to Starling: </code><button type="button" data-done="Copied">Copy</button></div>
+      <p>If Claude asks to use Starling, choose <b>Always allow</b>. Then wait: it writes, compiles and fixes by itself.</p>
+    </li>
+  </ol>
+
+  <section class="faq" id="apps">
+    <h2>Using another AI?</h2>
+    <p>If it is an agent on your computer, such as Claude Code, Codex, Cursor or Antigravity, paste this and it installs Starling by itself. You only sign in at the end.</p>
+    <div class="copy"><code>Install this for me: https://starling.vasys.ru/port/agents.txt</code><button type="button" data-done="Copied">Copy</button></div>
+    <p class="note after">You can try it in a chat on a website or on the phone too, but most of them cannot install anything, above all on a free plan. Then follow the steps of your app, with this address:</p>
+    <div class="copy"><code>{{ url }}</code><button type="button" data-done="Copied">Copy</button></div>
+    <div class="apps">
+    <details><summary>ChatGPT</summary><p>On the computer, open <a href="https://chatgpt.com/plugins">chatgpt.com/plugins</a>, press <b>+</b> and choose <b>Add custom MCP server</b>. Name it Starling, paste the address and create it. In a new chat, type <b>@</b> and pick Starling.</p><p>If the option is not there, your plan does not have it yet.</p></details>
+    <details><summary>Gemini</summary><p>On the computer, open <a href="https://gemini.google.com">gemini.google.com</a>, then <b>Settings &gt; Connected Apps &gt; Add a custom app</b>, and paste the address. In a chat, type <b>@</b> and pick Starling. After that it works on the phone too.</p><p>For now Google only offers this in the United States, in English, to people over 18 with a personal account.</p></details>
+    <details><summary>Muse</summary><p>There is no button for it. Ask in the chat: <q>Create a custom connector called Starling. It is a hosted MCP server over streamable HTTP with OAuth</q>, with the address after it.</p></details>
+    <details><summary>Antigravity</summary><p>Open <b>Plugins &gt; Installed &gt; MCP Servers</b>, press <b>+</b>, then <b>Custom</b>, and paste the address. Press <b>Add</b> and then <b>Authenticate</b>.</p></details>
+    <details><summary>Cursor</summary><p>Open <b>Cursor Settings &gt; Tools &amp; MCP &gt; New MCP Server</b>. A file opens: add this inside <b>mcpServers</b>, save it, go back and connect.</p><p><code>"starling": {"url": "{{ url }}"}</code></p></details>
+    <details><summary>VS Code</summary><p>Press <b>Ctrl+Shift+P</b>, run <b>MCP: Add Server</b>, choose <b>HTTP</b> and paste the address. Name it Starling and sign in when it asks.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <h2>What happens to the port</h2>
+    <p>The finished port goes to the Starling library. The team reviews the code and tests it in the game before it can reach the mod store, so it does not show up right away. The original author keeps the credit, and yours goes next to it.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <details><summary>My free limit ran out</summary><p>Nothing is lost. Claude gives you a project code at the start. When the limit is back, open a new chat and send <q>continue</q> and the code.</p></details>
+    <details><summary>What if the mod already exists?</summary><p>Claude tells you before starting. You can use the port that is there, contribute to it by doing what is missing, or start your own from zero. A port still waiting for review was written by AI and checked by no person yet, so use it with care.</p></details>
+    <details><summary>Can I port any mod?</summary><p>Only mods whose licence allows it, and not all of them work yet. Claude tells you if yours cannot be ported.</p></details>
+    <details><summary>How do I change my name?</summary><p>Ask in the chat, for example <q>change my username to Sky</q>. It changes in all the ports credited to your username.</p></details>
+    <details><summary>What do you keep about me?</summary><p>The code of your projects, your username and a code that recognises your account. We do not ask Discord for your e-mail, and we cannot read your chat: only what Claude sends to the connector.</p></details>
+  </section>
+</main>
+
+<main data-lang="pt" lang="pt-BR" hidden>
+  <h1>Porte um mod conversando.</h1>
+  <p class="lede">Você pede, o Claude escreve o port e compila no nosso servidor. Funciona no plano grátis, no celular ou no computador, e não precisa saber programar.</p>
+
+  <ol class="steps">
+    <li>
+      <h2>Adicione o conector</h2>
+      <p>Abra o <a href="https://claude.ai/customize/connectors">claude.ai</a> no navegador e entre na sua conta. Vá em <b>Personalizar &gt; Conectores &gt; Adicionar conector personalizado</b>. Dê o nome <b>Starling</b> e cole este endereço:</p>
+      {% if url != "" %}<div class="copy"><code>{{ url }}</code><button type="button" data-done="Copiado">Copiar</button></div>{% else %}<p class="soon">O endereço vai aparecer aqui quando o conector abrir. Acompanhe no <a href="https://discord.gg/7xcp8Y5nkv">Discord</a>.</p>{% endif %}
+      <p class="note">O plano grátis aceita um conector próprio por vez. Depois disso, o app do Claude no celular também tem o Starling.</p>
+      <p class="note after">Não usa o Claude? <a href="#apps-pt">Veja os outros apps</a>.</p>
+    </li>
+    <li>
+      <h2>Conecte</h2>
+      <p>Toque em <b>Conectar</b> e escolha Discord ou sem conta. Com uma conta, você tem um username para os créditos. Sem conta, seus ports são enviados como Anônimo.</p>
+    </li>
+    <li>
+      <h2>Peça o mod</h2>
+      <p>Abra uma conversa nova, veja no menu <b>+</b> se o Starling está ligado e cole isto, com o link do mod no final. Ache o mod no <a href="https://modrinth.com/mods">Modrinth</a> e copie o link dele.</p>
+      <div class="copy"><code>Quero portar este mod para o Starling: </code><button type="button" data-done="Copiado">Copiar</button></div>
+      <p>Se o Claude pedir para usar o Starling, escolha <b>Permitir sempre</b>. Depois é só esperar: ele escreve, compila e corrige sozinho.</p>
+    </li>
+  </ol>
+
+  <section class="faq" id="apps-pt">
+    <h2>Usa outra IA?</h2>
+    <p>Se for um agente no computador, como Claude Code, Codex, Cursor ou Antigravity, cole isto e ele instala o Starling sozinho. Você só entra na conta no final.</p>
+    <div class="copy"><code>Instale isto para mim: https://starling.vasys.ru/port/agents.txt</code><button type="button" data-done="Copiado">Copiar</button></div>
+    <p class="note after">Dá para tentar também em um chat no site ou no celular, mas a maioria não consegue instalar nada, ainda mais no plano grátis. Nesse caso, siga os passos do seu app, com este endereço:</p>
+    <div class="copy"><code>{{ url }}</code><button type="button" data-done="Copiado">Copiar</button></div>
+    <div class="apps">
+    <details><summary>ChatGPT</summary><p>No computador, abra <a href="https://chatgpt.com/plugins">chatgpt.com/plugins</a>, aperte <b>+</b> e escolha <b>Add custom MCP server</b>. Dê o nome Starling, cole o endereço e crie. Em uma conversa nova, digite <b>@</b> e escolha o Starling.</p><p>Se a opção não aparecer, o seu plano ainda não tem.</p></details>
+    <details><summary>Gemini</summary><p>No computador, abra o <a href="https://gemini.google.com">gemini.google.com</a>, depois <b>Settings &gt; Connected Apps &gt; Add a custom app</b>, e cole o endereço. Na conversa, digite <b>@</b> e escolha o Starling. Depois disso funciona no celular também.</p><p>Por enquanto o Google só oferece isso nos Estados Unidos, em inglês, para maiores de 18 anos com conta pessoal.</p></details>
+    <details><summary>Muse</summary><p>Não há um botão para isso. Peça na conversa: <q>Create a custom connector called Starling. It is a hosted MCP server over streamable HTTP with OAuth</q>, com o endereço no final.</p></details>
+    <details><summary>Antigravity</summary><p>Abra <b>Plugins &gt; Installed &gt; MCP Servers</b>, aperte <b>+</b>, depois <b>Custom</b>, e cole o endereço. Aperte <b>Add</b> e depois <b>Authenticate</b>.</p></details>
+    <details><summary>Cursor</summary><p>Abra <b>Cursor Settings &gt; Tools &amp; MCP &gt; New MCP Server</b>. Um arquivo abre: coloque isto dentro de <b>mcpServers</b>, salve, volte e conecte.</p><p><code>"starling": {"url": "{{ url }}"}</code></p></details>
+    <details><summary>VS Code</summary><p>Aperte <b>Ctrl+Shift+P</b>, rode <b>MCP: Add Server</b>, escolha <b>HTTP</b> e cole o endereço. Dê o nome Starling e entre na conta quando ele pedir.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <h2>Para onde vai o port</h2>
+    <p>O port pronto vai para a biblioteca do Starling. A equipe revisa o código e testa no jogo antes de ele poder ir para a loja de mods, então ele não aparece na hora. O autor original continua com o crédito, e o seu aparece ao lado.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Dúvidas</h2>
+    <details><summary>Meu limite grátis acabou</summary><p>Nada se perde. O Claude passa um código do projeto no começo. Quando o limite voltar, abra uma conversa nova e mande <q>continua</q> e o código.</p></details>
+    <details><summary>E se o mod já existir?</summary><p>O Claude avisa antes de começar. Você pode usar o port que já existe, contribuir com ele fazendo o que falta, ou criar o seu do zero. Um port que ainda espera revisão foi escrito por IA e nenhuma pessoa conferiu ainda, então use com cuidado.</p></details>
+    <details><summary>Dá para portar qualquer mod?</summary><p>Só mods cuja licença permite, e nem todos funcionam ainda. O Claude avisa se o seu não puder ser portado.</p></details>
+    <details><summary>Como troco meu nome?</summary><p>Peça na conversa, por exemplo <q>muda meu username para Sky</q>. Ele muda em todos os ports creditados ao seu username.</p></details>
+    <details><summary>O que vocês guardam sobre mim?</summary><p>O código dos seus projetos, o seu username e um código que reconhece a sua conta. Não pedimos seu e-mail ao Discord e não lemos a sua conversa: só o que o Claude manda para o conector.</p></details>
+  </section>
+</main>
+
+<footer><a href="https://discord.gg/7xcp8Y5nkv">Discord</a><span>Unofficial. Not affiliated with Mojang, Microsoft or Anthropic.</span></footer>
+<script>
+(function () {
+  var mains = document.querySelectorAll('main'), sets = document.querySelectorAll('[data-set]');
+  function show(l) {
+    mains.forEach(function (m) { m.hidden = m.dataset.lang !== l; });
+    sets.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l); });
+    document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+  }
+  if (/^pt/i.test(navigator.language || '')) show('pt');
+  sets.forEach(function (b) { b.onclick = function () { show(b.dataset.set); }; });
+  document.querySelectorAll('.copy button').forEach(function (b) {
+    var said = b.textContent;
+    b.onclick = function () {
+      var code = b.previousElementSibling;
+      var select = function () { getSelection().selectAllChildren(code); };
+      if (!navigator.clipboard) return select();
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        b.textContent = b.dataset.done; setTimeout(function () { b.textContent = said; }, 1600);
+      }, select);
+    };
+  });
+})();
+</script>
+</body>
+</html>

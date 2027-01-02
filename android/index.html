@@ -1,0 +1,126 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keep installing Starling | {{ site.title }}</title>
+<meta name="description" content="Google will block unregistered Android apps in 2027. How to keep installing and updating Starling.">
+<meta name="theme-color" content="#07080A">
+<meta property="og:title" content="Keep installing Starling">
+<meta property="og:description" content="Google will block unregistered Android apps in 2027. How to keep installing and updating Starling.">
+<meta property="og:image" content="{{ site.url }}/assets/images/og.png">
+<link rel="stylesheet" href="../assets/css/port.css">
+</head>
+<body>
+<header>
+  <a class="home" href="../">starling</a>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="true">English</button><button type="button" data-set="pt" aria-pressed="false">Português</button></div>
+</header>
+
+<main data-lang="en">
+  <h1>Keep installing Starling.</h1>
+  <p class="lede">In 2027 Google will start blocking Android apps whose developer has not registered with it and shown an ID. Starling is not registered, so installing and updating it will take extra steps.</p>
+  <p class="cta"><a class="big" href="https://keepandroidopen.org/">Keep Android Open</a></p>
+  <p class="note">The campaign against this change, with news and what you can do in your country.</p>
+
+  <section>
+    <h2>What changes, and when</h2>
+    <p>Today nothing changes for APKs from our site and GitHub. Google says the block reaches all apps during 2027, but has not given an exact day. When it reaches your phone, installing and <b>updating</b> Starling will fail unless you use one of the ways below.</p>
+    <p>Do not uninstall Starling to try again: installing it back is what gets blocked.</p>
+  </section>
+
+  <ol class="steps">
+    <li>
+      <h2>Android's own setting</h2>
+      <p>You do this once, and it takes a day. Better to do it before you need it.</p>
+      <p>Turn on <b>Developer options</b>, find the setting that allows apps from unverified developers, and confirm that nobody is telling you to do it. Restart the phone, wait <b>24 hours</b>, go back to the same place and confirm. Choose to allow it <b>indefinitely</b>, or it turns off after 7 days.</p>
+      <p class="note">The names can change from one phone to another. If the setting is not there yet, update Google Play services and look again later.</p>
+    </li>
+    <li>
+      <h2>With a computer</h2>
+      <p>Google says apps installed with ADB are not checked, and there is no wait. Turn on <b>USB debugging</b>, connect the phone, and with <a href="https://developer.android.com/tools/releases/platform-tools">Platform Tools</a> run:</p>
+      <div class="copy"><code>adb install -r starling.apk</code><button type="button" data-done="Copied">Copy</button></div>
+    </li>
+    <li>
+      <h2>Without a computer</h2>
+      <p>On Android 11 or newer, <a href="https://shizuku.rikka.app/guide/setup/">Shizuku</a> gives another app the same access as ADB, using wireless debugging. Start it, then open the APK with <a href="https://github.com/zacharee/InstallWithOptions/releases">Install with Options</a>. Shizuku has to be started again each time the phone restarts.</p>
+      <p class="note">This should work like ADB, but we have not tested it on a phone with the block yet. We will update this page when we do.</p>
+    </li>
+  </ol>
+
+  <section>
+    <h2>Can you help us register?</h2>
+    <p>We are looking for an adult who wants to be part of the project and register Starling with Google in their own name. The 25 dollar fee would come from donations. Your documents go only to Google: <b>nobody from Starling will ever ask you for them</b>. Read Google's terms first, then talk to Juan on <a href="https://discord.gg/7xcp8Y5nkv">Discord</a>.</p>
+  </section>
+
+  <p class="note src">Sources: <a href="https://developer.android.com/developer-verification">Google, dates</a>, <a href="https://developer.android.com/developer-verification/guides/faq">Google, questions</a>. Checked on 30 December 2026.</p>
+</main>
+
+<main data-lang="pt" lang="pt-BR" hidden>
+  <h1>Continue instalando o Starling.</h1>
+  <p class="lede">Em 2027, o Google vai começar a bloquear apps Android cujo desenvolvedor não se registrou com ele e não mostrou documento. O Starling não está registrado, então instalar e atualizar vai exigir passos a mais.</p>
+  <p class="cta"><a class="big" href="https://keepandroidopen.org/pt-BR/">Keep Android Open</a></p>
+  <p class="note">A campanha contra essa mudança, com notícias e o que você pode fazer no seu país.</p>
+
+  <section>
+    <h2>O que muda, e quando</h2>
+    <p>Hoje nada muda para os APKs do nosso site e do GitHub. O Google diz que o bloqueio chega a todos os apps durante 2027, mas não deu um dia exato. Quando chegar no seu celular, instalar e <b>atualizar</b> o Starling vai falhar se você não usar um dos caminhos abaixo.</p>
+    <p>Não desinstale o Starling para tentar de novo: instalar outra vez é justamente o que fica bloqueado.</p>
+  </section>
+
+  <ol class="steps">
+    <li>
+      <h2>Pela opção do próprio Android</h2>
+      <p>Você faz uma vez só, e leva um dia. Melhor fazer antes de precisar.</p>
+      <p>Ative as <b>Opções do desenvolvedor</b>, ache a opção que permite apps de desenvolvedores não verificados e confirme que ninguém está mandando você fazer isso. Reinicie o celular, espere <b>24 horas</b>, volte ao mesmo lugar e confirme. Escolha permitir <b>indefinidamente</b>, senão a opção desliga depois de 7 dias.</p>
+      <p class="note">Os nomes podem mudar de um celular para outro. Se a opção ainda não aparecer, atualize o Google Play Services e olhe de novo depois.</p>
+    </li>
+    <li>
+      <h2>Com um computador</h2>
+      <p>O Google diz que apps instalados por ADB não são verificados, e não tem espera. Ative a <b>Depuração USB</b>, conecte o celular e, com o <a href="https://developer.android.com/tools/releases/platform-tools">Platform Tools</a>, rode:</p>
+      <div class="copy"><code>adb install -r starling.apk</code><button type="button" data-done="Copiado">Copiar</button></div>
+    </li>
+    <li>
+      <h2>Sem computador</h2>
+      <p>No Android 11 ou mais novo, o <a href="https://shizuku.rikka.app/guide/setup/">Shizuku</a> dá a outro app o mesmo acesso do ADB, usando a depuração por Wi-Fi. Inicie o Shizuku e abra o APK com o <a href="https://github.com/zacharee/InstallWithOptions/releases">Install with Options</a>. É preciso iniciar o Shizuku de novo toda vez que o celular reiniciar.</p>
+      <p class="note">Deve funcionar como o ADB, mas ainda não testamos em um celular com o bloqueio. Quando testarmos, atualizamos esta página.</p>
+    </li>
+  </ol>
+
+  <section>
+    <h2>Você pode nos ajudar com o registro?</h2>
+    <p>Procuramos uma pessoa maior de idade que queira fazer parte do projeto e registrar o Starling no Google em nome próprio. A taxa de 25 dólares viria de doações. Seus documentos vão só para o Google: <b>ninguém do Starling vai pedir eles para você</b>. Leia antes os termos do Google e depois fale com o Juan no <a href="https://discord.gg/7xcp8Y5nkv">Discord</a>.</p>
+  </section>
+
+  <p class="note src">Fontes: <a href="https://developer.android.com/developer-verification">Google, datas</a>, <a href="https://developer.android.com/developer-verification/guides/faq">Google, dúvidas</a>. Conferido em 30 de dezembro de 2026.</p>
+</main>
+
+<footer><a href="https://discord.gg/7xcp8Y5nkv">Discord</a><span>Unofficial. Not affiliated with Mojang, Microsoft or Google.</span></footer>
+<script>
+(function () {
+  var mains = document.querySelectorAll('main'), sets = document.querySelectorAll('[data-set]');
+  function show(l) {
+    mains.forEach(function (m) { m.hidden = m.dataset.lang !== l; });
+    sets.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l); });
+    document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+  }
+  if (/^pt/i.test(navigator.language || '')) show('pt');
+  sets.forEach(function (b) { b.onclick = function () { show(b.dataset.set); }; });
+  document.querySelectorAll('.copy button').forEach(function (b) {
+    var said = b.textContent;
+    b.onclick = function () {
+      var code = b.previousElementSibling;
+      var select = function () { getSelection().selectAllChildren(code); };
+      if (!navigator.clipboard) return select();
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        b.textContent = b.dataset.done; setTimeout(function () { b.textContent = said; }, 1600);
+      }, select);
+    };
+  });
+})();
+</script>
+</body>
+</html>
