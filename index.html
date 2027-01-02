@@ -58,6 +58,13 @@ layout: default
   {% assign barcol = "linear-gradient(90deg,#FBF6EC,#D9CCFF)|#8FA2FF|#5A46E0|#3A2F7A|#2C2C36" | split: "|" %}<div class="langbar rv">{% for lang in site.data.language.entry %}<span style="flex:{{ lang.byte }} 1 0;background:{{ barcol[forloop.index0] }}"></span>{% endfor %}</div>
   <div class="legend rv" data-d="1">{% for lang in site.data.language.entry %}<div><i style="background:{{ barcol[forloop.index0] }}"></i><span class="n">{{ lang.name }}</span><span class="p">{{ lang.pct }}%</span></div>{% endfor %}</div>
   <p class="langcap">Percentages of the {{ site.data.language.total_byte_label }} bytes GitHub attributes to a language in <code>starling-client/starling</code>, read from its languages endpoint on {{ site.data.language.last_read }}.</p>
+  <div class="contributors-head">
+    <h2 class="maskh"><span>our contributors.</span></h2>
+  </div>
+  <p class="contributors-copy">Top 100 people with the most reported contributions across {{ site.data.contributor.repo_count }} of our public repositories.</p>
+  <div class="contributors-grid rv" aria-label="Top contributors">
+    {% for person in site.data.contributor.entry %}<a class="contributor" href="{{ person.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ person.login | escape }} on GitHub" title="{{ person.login | escape }}"><img src="{{ person.avatar | escape }}&s=96" alt="" width="48" height="48" loading="lazy" decoding="async"></a>{% endfor %}
+  </div>
 </section>
 
 <section class="ch rv" id="docs">
