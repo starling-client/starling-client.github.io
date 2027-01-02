@@ -53,7 +53,7 @@ def public_repositories():
 
 def add_profile(profiles, account):
     login = account.get("login")
-    if not login:
+    if not login or login.casefold() == "github-actions[bot]":
         return
     profiles[login.casefold()] = {
         "login": login,
