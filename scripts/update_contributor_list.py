@@ -10,7 +10,6 @@ import urllib.request
 ORG = "starling-client"
 API = "https://api.github.com"
 PER_PAGE = 100
-LIMIT = 100
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUT = os.path.join(ROOT, "_data", "contributor.yml")
 
@@ -52,27 +51,33 @@ def public_repositories():
     return sorted(pages(url), key=lambda repo: repo["full_name"].lower())
 
 
-def contributor_totals():
-    totals = {}
+def add_profile(profiles, account):
+    login = account.get("login")
+    if not login:
+        return
+    profiles[login.casefold()] = {
+        "login": login,
+        "url": account["html_url"],
+        "avatar": account["avatar_url"],
+    }
+
+
+def contributors():
     profiles = {}
     repos = public_repositories()
     for repo in repos:
-        for contributor in pages(repo["contributors_url"]):
-            # GitHub omits anonymous contributors by default; retain only accounts
-            # that have stable profile and avatar URLs for the site.
-            login = contributor.get("login")
-            if not login:
-                continue
-            totals[login] = totals.get(login, 0) + int(contributor.get("contributions", 0))
-            profiles[login] = {
-                "url": contributor["html_url"],
-                "avatar": contributor["avatar_url"],
-            }
-    ranked = sorted(totals, key=lambda login: (-totals[login], login.lower()))[:LIMIT]
-    return repos, [
-        {"login": login, "contributions": totals[login], **profiles[login]}
-        for login in ranked
-    ]
+        if repo.get("fork"):
+            # The contributor endpoint includes inherited history for forks.
+            # Merged PR authors are a more useful first-party signal here.
+            url = "%s/repos/%s/pulls?state=closed" % (API, repo["full_name"])
+            for pull in pages(url):
+                if pull.get("merged_at"):
+                    add_profile(profiles, pull.get("user") or {})
+        else:
+            for contributor in pages(repo["contributors_url"]):
+                add_profile(profiles, contributor)
+    ordered = sorted(profiles.values(), key=lambda person: person["login"].casefold())
+    return repos, ordered
 
 
 def yaml_quote(value):
@@ -82,19 +87,19 @@ def yaml_quote(value):
 def main():
     if not os.path.isdir(os.path.dirname(OUTPUT)):
         raise SystemExit("no _data directory next to scripts/")
-    repos, contributors = contributor_totals()
-    lines = ["repo_count: %d" % len(repos), "entry:"]
-    for contributor in contributors:
+    repos, people = contributors()
+    fork_count = sum(1 for repo in repos if repo.get("fork"))
+    lines = ["entry:"]
+    for person in people:
         lines += [
-            "  - login: " + yaml_quote(contributor["login"]),
-            "    contributions: %d" % contributor["contributions"],
-            "    url: " + yaml_quote(contributor["url"]),
-            "    avatar: " + yaml_quote(contributor["avatar"]),
+            "  - login: " + yaml_quote(person["login"]),
+            "    url: " + yaml_quote(person["url"]),
+            "    avatar: " + yaml_quote(person["avatar"]),
         ]
     with open(OUTPUT, "w", encoding="utf-8") as handle:
         handle.write("\n".join(lines) + "\n")
-    print("wrote %s contributors from %s public repositories" %
-          (len(contributors), len(repos)))
+    print("wrote %s people from %s public repositories (%s forks)" %
+          (len(people), len(repos), fork_count))
 
 
 if __name__ == "__main__":
